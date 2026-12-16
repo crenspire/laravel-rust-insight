@@ -1,0 +1,28 @@
+{% extends "insight::layout" %}
+
+{% block content %}
+<p class="back"><a href="{{ base }}?type={{ entry.type }}">&larr; {{ title }}</a></p>
+
+<section class="card">
+    <h1><span class="type type-{{ entry.type }}">{{ entry.type }}</span> {{ entry.summary }}</h1>
+    <p class="meta">{{ entry.detail }} · {{ entry.created_at }} · batch <code>{{ entry.batch_id }}</code></p>
+    {% if entry.tags %}<p class="tags">{% for tag in entry.tags %}<a class="tag" href="{{ base }}?tag={{ tag }}">{{ tag }}</a>{% endfor %}</p>{% endif %}
+    <pre class="content">{{ content }}</pre>
+</section>
+
+<section class="card">
+    <h2>Timeline</h2>
+    <table class="entries timeline">
+        <thead><tr><th>+ms</th><th>Type</th><th>Entry</th></tr></thead>
+        <tbody>
+        {% for row in timeline %}
+            <tr{% if row.current %} class="current"{% endif %}>
+                <td class="offset">{{ row.offset_ms }}</td>
+                <td><span class="type type-{{ row.type }}">{{ row.type }}</span></td>
+                <td class="summary"><a href="{{ row.url }}">{{ row.summary }}</a><small>{{ row.detail }}</small></td>
+            </tr>
+        {% endfor %}
+        </tbody>
+    </table>
+</section>
+{% endblock %}

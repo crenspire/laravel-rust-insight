@@ -1,0 +1,35 @@
+{% extends "insight::layout" %}
+
+{% block content %}
+<nav class="tabs">
+    {% for tab in tabs %}<a href="{{ tab.url }}"{% if tab.active %} class="active"{% endif %}>{{ tab.label }}</a>{% endfor %}
+</nav>
+
+<form class="filters" method="get" action="{{ base }}">
+    <input type="hidden" name="type" value="{{ filter.type }}">
+    {% if refresh %}<input type="hidden" name="refresh" value="1">{% endif %}
+    <label>Tag <input type="text" name="tag" value="{{ filter.tag }}" placeholder="job:SendInvoice"></label>
+    <label>Status <input type="text" name="status" value="{{ filter.status }}" placeholder="500 or 5xx" size="8"></label>
+    <label class="check"><input type="checkbox" name="slow" value="1"{% if filter.slow %} checked{% endif %}> Slow queries</label>
+    <button type="submit">Filter</button>
+</form>
+
+{% if rows %}
+<table class="entries">
+    <thead><tr><th>Type</th><th>Entry</th><th>Tags</th><th>When</th></tr></thead>
+    <tbody>
+    {% for row in rows %}
+        <tr>
+            <td><span class="type type-{{ row.type }}">{{ row.type }}</span></td>
+            <td class="summary"><a href="{{ row.url }}">{{ row.summary }}</a><small>{{ row.detail }}</small></td>
+            <td class="tags">{% for tag in row.tags %}<span class="tag">{{ tag }}</span>{% endfor %}</td>
+            <td class="when" title="{{ row.created_at }}">{{ row.time }}</td>
+        </tr>
+    {% endfor %}
+    </tbody>
+</table>
+{% if next_url %}<p class="more"><a href="{{ next_url }}">Older entries</a></p>{% endif %}
+{% else %}
+<p class="empty">No entries yet.</p>
+{% endif %}
+{% endblock %}

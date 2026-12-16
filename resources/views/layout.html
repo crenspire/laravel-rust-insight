@@ -1,0 +1,20 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="robots" content="noindex, nofollow">
+    {% if refresh %}<meta http-equiv="refresh" content="5">{% endif %}
+    <title>{{ title }} · Insight</title>
+    <link rel="stylesheet" href="{{ vendor_asset("insight", "insight.css") }}">
+</head>
+<body>
+    <header class="bar">
+        <a class="brand" href="{{ base }}">Insight</a>
+        <a class="refresh{% if refresh %} on{% endif %}" href="{{ refresh_url }}">{% if refresh %}Auto-refresh on{% else %}Auto-refresh off{% endif %}</a>
+    </header>
+    <main>
+        {% block content %}{% endblock %}
+    </main>
+</body>
+</html>
