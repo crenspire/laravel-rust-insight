@@ -1,7 +1,7 @@
 # Insight for Laravel Rust
 
 <!-- crenspire:header -->
-![Laravel Rust 0.3](https://img.shields.io/badge/Laravel%20Rust-0.3-ff2d20) ![Rust 1.99+](https://img.shields.io/badge/rust-1.99%2B-dea584) [![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
+![Laravel Rust 0.4](https://img.shields.io/badge/Laravel%20Rust-0.4-ff2d20) ![Rust 1.99+](https://img.shields.io/badge/rust-1.99%2B-dea584) [![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
 
 Also available for Laravel Go: [crenspire/laravel-go-insight](https://github.com/crenspire/laravel-go-insight).
 
@@ -11,7 +11,7 @@ Also available for Laravel Go: [crenspire/laravel-go-insight](https://github.com
 A lightweight debug dashboard for [Laravel Rust](https://laravel.com/rust). Insight records what each request, queued job, console command, and scheduled task did (its queries, log lines, reported errors, cache operations, emails, SMS, and outgoing HTTP requests) and shows them on a few server-rendered pages, with a timeline per request.
 
 > [!WARNING]
-> Insight targets Laravel Rust 0.3, which is a beta. It may break with framework releases until Laravel Rust reaches 1.0.
+> Insight targets Laravel Rust 0.4, which is a beta. It may break with framework releases until Laravel Rust reaches 1.0.
 
 It is the Rust counterpart of [`crenspire/insight`](https://github.com/crenspire/laravel-go-insight) for Laravel Go: same `insight_entries` table, same columns, same environment variables, same `insight:prune` command, so both stacks can share a database.
 

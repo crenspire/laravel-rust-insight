@@ -6,7 +6,7 @@
 //! each request's timeline. Entries collect in memory while the work runs and are written in one
 //! batch when it ends, in the background.
 //!
-//! This crate targets Laravel Rust 0.3, which is in beta, and may need changes when the framework
+//! This crate targets Laravel Rust 0.4, which is in beta, and may need changes when the framework
 //! releases breaking changes.
 //!
 //! # Installation
